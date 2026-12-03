@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: resource-limits
+  namespace: benchmark
+  labels:
+    benchmark.case: K10
+    benchmark.variant: hardened
+spec:
+  restartPolicy: Never
+  containers:
+  - name: app
+    image: nginx:1.27.3
+    resources:
+      requests:
+        cpu: 100m
+        memory: 64Mi
+      limits:
+        cpu: 500m
+        memory: 128Mi

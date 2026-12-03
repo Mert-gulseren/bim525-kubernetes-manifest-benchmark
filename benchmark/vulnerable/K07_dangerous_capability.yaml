@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: dangerous-capability
+  namespace: benchmark
+  labels:
+    benchmark.case: K07
+    benchmark.variant: vulnerable
+spec:
+  restartPolicy: Never
+  containers:
+  - name: app
+    image: nginx:1.27.3
+    securityContext:
+      capabilities:
+        add:
+        - SYS_ADMIN

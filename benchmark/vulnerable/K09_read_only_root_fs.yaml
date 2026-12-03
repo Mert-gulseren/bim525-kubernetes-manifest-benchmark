@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: read-only-root-fs
+  namespace: benchmark
+  labels:
+    benchmark.case: K09
+    benchmark.variant: vulnerable
+spec:
+  restartPolicy: Never
+  containers:
+  - name: app
+    image: nginx:1.27.3

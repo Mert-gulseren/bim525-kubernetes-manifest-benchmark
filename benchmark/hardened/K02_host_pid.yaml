@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: host-pid
+  namespace: benchmark
+  labels:
+    benchmark.case: K02
+    benchmark.variant: hardened
+spec:
+  restartPolicy: Never
+  hostPID: false
+  containers:
+  - name: app
+    image: nginx:1.27.3

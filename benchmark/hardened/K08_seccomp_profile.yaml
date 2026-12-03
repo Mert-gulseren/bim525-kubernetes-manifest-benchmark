@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: seccomp-profile
+  namespace: benchmark
+  labels:
+    benchmark.case: K08
+    benchmark.variant: hardened
+spec:
+  restartPolicy: Never
+  containers:
+  - name: app
+    image: nginx:1.27.3
+    securityContext:
+      seccompProfile:
+        type: RuntimeDefault

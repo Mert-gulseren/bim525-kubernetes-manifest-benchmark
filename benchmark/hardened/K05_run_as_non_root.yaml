@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: run-as-non-root
+  namespace: benchmark
+  labels:
+    benchmark.case: K05
+    benchmark.variant: hardened
+spec:
+  restartPolicy: Never
+  containers:
+  - name: app
+    image: nginx:1.27.3
+    securityContext:
+      runAsNonRoot: true
+      runAsUser: 10001

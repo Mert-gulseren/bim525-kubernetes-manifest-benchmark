@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: host-network
+  namespace: benchmark
+  labels:
+    benchmark.case: K03
+    benchmark.variant: hardened
+spec:
+  restartPolicy: Never
+  hostNetwork: false
+  containers:
+  - name: app
+    image: nginx:1.27.3

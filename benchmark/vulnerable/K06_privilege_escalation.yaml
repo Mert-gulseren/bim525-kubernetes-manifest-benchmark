@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: privilege-escalation
+  namespace: benchmark
+  labels:
+    benchmark.case: K06
+    benchmark.variant: vulnerable
+spec:
+  restartPolicy: Never
+  containers:
+  - name: app
+    image: nginx:1.27.3
+    securityContext:
+      allowPrivilegeEscalation: true
